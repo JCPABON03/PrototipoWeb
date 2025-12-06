@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - TinderU</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo">
+                <span class="logo-icon">💜</span>
+                <span class="logo-text">InnerMacth</span>
+            </div>
+            
+            <nav class="navbar-menu">
+                <a href="home.html" class="nav-link">🏠 Inicio</a>
+                <a href="profile.html" class="nav-link active">👤 Mi Perfil</a>
+                <a href="#" class="nav-link">⚙️ Configuración</a>
+                <a href="index.html" class="nav-link">🚪 Salir</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido del Perfil -->
+    <main class="profile-container">
+        <h1 class="page-title">✨ Mi Perfil</h1>
+
+        <div class="profile-content">
+            <!-- Sección de Foto de Perfil -->
+            <div class="profile-section photo-section">
+                <div class="profile-photo">
+                    <div class="photo-placeholder">M</div>
+                    <button class="edit-photo-btn" onclick="alert('Función de cambiar foto')">
+                        📷
+                    </button>
+                </div>
+                <h2 class="profile-name">TuCuenta, 20</h2>
+                <p class="profile-status">En línea</p>
+            </div>
+
+            <!-- Información Personal -->
+            <div class="profile-section info-section">
+                <div class="section-header">
+                    <h3>📋 Información Personal</h3>
+                    <button class="edit-btn" onclick="toggleEdit('personal')">✏️ Editar</button>
+                </div>
+                
+                <div class="info-grid" id="personal-view">
+                    <div class="info-item">
+                        <span class="info-label">Nombre completo</span>
+                        <span class="info-value">Tu Nombre</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Correo institucional</span>
+                        <span class="info-value">TuNombre@universidad.edu</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Carrera</span>
+                        <span class="info-value">Ingeniería de Sistemas</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Semestre</span>
+                        <span class="info-value">6to semestre</span>
+                    </div>
+                </div>
+
+                <div class="edit-form hidden" id="personal-edit">
+                    <input type="text" class="form-input" value="Mariana González" placeholder="Nombre completo">
+                    <input type="email" class="form-input" value="mariana.gonzalez@universidad.edu" placeholder="Correo" readonly>
+                    <input type="text" class="form-input" value="Ingeniería de Sistemas" placeholder="Carrera">
+                    <input type="text" class="form-input" value="6to semestre" placeholder="Semestre">
+                    <div class="form-actions">
+                        <button class="btn-cancel" onclick="toggleEdit('personal')">Cancelar</button>
+                        <button class="btn-save" onclick="saveEdit('personal')">Guardar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sobre mí -->
+            <div class="profile-section about-section">
+                <div class="section-header">
+                    <h3>💭 Sobre mí</h3>
+                    <button class="edit-btn" onclick="toggleEdit('about')">✏️ Editar</button>
+                </div>
+                
+                <div id="about-view">
+                    <p class="about-text">
+                        Apasionada por la tecnología y la música. Me encanta explorar nuevos géneros musicales y asistir a conciertos. 
+                        En mi tiempo libre practico deporte y veo anime. Siempre buscando aprender cosas nuevas y conocer gente interesante. 🎵⚽🎌
+                    </p>
+                </div>
+
+                <div class="edit-form hidden" id="about-edit">
+                    <textarea class="form-textarea" placeholder="Cuéntanos sobre ti...">Apasionada por la tecnología y la música. Me encanta explorar nuevos géneros musicales y asistir a conciertos. En mi tiempo libre practico deporte y veo anime. Siempre buscando aprender cosas nuevas y conocer gente interesante. 🎵⚽🎌</textarea>
+                    <div class="form-actions">
+                        <button class="btn-cancel" onclick="toggleEdit('about')">Cancelar</button>
+                        <button class="btn-save" onclick="saveEdit('about')">Guardar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intereses -->
+            <div class="profile-section interests-section">
+                <div class="section-header">
+                    <h3>💫 Mis Intereses</h3>
+                    <button class="edit-btn" onclick="toggleEdit('interests')">✏️ Editar</button>
+                </div>
+                
+                <div class="interests-tags" id="interests-view">
+                    <span class="interest-tag">🎵 Música</span>
+                    <span class="interest-tag">⚽ Deporte</span>
+                    <span class="interest-tag">🎌 Anime</span>
+                    <span class="interest-tag">📚 Lectura</span>
+                    <span class="interest-tag">🎮 Videojuegos</span>
+                    <span class="interest-tag">🎬 Cine</span>
+                    <span class="interest-tag">☕ Café</span>
+                    <span class="interest-tag">✈️ Viajar</span>
+                </div>
+
+                <div class="edit-form hidden" id="interests-edit">
+                    <div class="interests-input-group">
+                        <input type="text" class="form-input" placeholder="Agregar nuevo interés...">
+                        <button class="btn-add">➕</button>
+                    </div>
+                    <div class="interests-tags editable">
+                        <span class="interest-tag editable">🎵 Música <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">⚽ Deporte <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">🎌 Anime <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">📚 Lectura <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">🎮 Videojuegos <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">🎬 Cine <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">☕ Café <button class="remove-tag">✕</button></span>
+                        <span class="interest-tag editable">✈️ Viajar <button class="remove-tag">✕</button></span>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn-cancel" onclick="toggleEdit('interests')">Cancelar</button>
+                        <button class="btn-save" onclick="saveEdit('interests')">Guardar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fotos -->
+            <div class="profile-section photos-section">
+                <div class="section-header">
+                    <h3>📸 Mis Fotos</h3>
+                    <button class="edit-btn" onclick="alert('Función de agregar fotos')">➕ Agregar</button>
+                </div>
+                
+                <div class="photos-grid">
+                    <div class="photo-item">
+                        <div class="photo-placeholder-small">1</div>
+                    </div>
+                    <div class="photo-item">
+                        <div class="photo-placeholder-small">2</div>
+                    </div>
+                    <div class="photo-item">
+                        <div class="photo-placeholder-small">3</div>
+                    </div>
+                    <div class="photo-item add-photo">
+                        <span>➕</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="profile-section stats-section">
+                <h3>📊 Mis Estadísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👀</div>
+                        <div class="stat-number">127</div>
+                        <div class="stat-label">Perfiles vistos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💖</div>
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Matches</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">❤️</div>
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Me gusta dados</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💬</div>
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Mensajes enviados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleEdit(section) {
+            const viewElement = document.getElementById(section + '-view');
+            const editElement = document.getElementById(section + '-edit');
+            
+            if (viewElement && editElement) {
+                viewElement.classList.toggle('hidden');
+                editElement.classList.toggle('hidden');
+            }
+        }
+
+        function saveEdit(section) {
+            alert('Cambios guardados en: ' + section);
+            toggleEdit(section);
+        }
+    </script>
+</body>
+</html>

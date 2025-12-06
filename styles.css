@@ -1,0 +1,737 @@
+/* ==================== RESET Y BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Formas animadas de fondo */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+    animation: float 20s infinite ease-in-out;
+}
+
+body::before {
+    width: 300px;
+    height: 300px;
+    top: -150px;
+    left: -150px;
+}
+
+body::after {
+    width: 200px;
+    height: 200px;
+    bottom: -100px;
+    right: -100px;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(180deg);
+    }
+}
+
+/* ==================== CONTENEDOR CENTRADO ==================== */
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    padding: 20px;
+    z-index: 10;
+    position: relative;
+}
+
+.center h1 {
+    color: white;
+    font-size: 3em;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    animation: fadeInDown 0.6s ease;
+}
+
+.center p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2em;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.6s ease 0.2s backwards;
+}
+
+/* ==================== LANDING PAGE ==================== */
+.container {
+    text-align: center;
+    z-index: 10;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.logo-container {
+    margin-bottom: 40px;
+    animation: fadeInDown 1s ease;
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.container h1 {
+    color: white;
+    font-size: 3.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    animation: fadeInDown 1s ease 0.2s backwards;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.3em;
+    margin-bottom: 50px;
+    font-weight: 300;
+    animation: fadeInDown 1s ease 0.4s backwards;
+}
+
+.features {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 60px;
+    flex-wrap: wrap;
+}
+
+.feature {
+    color: white;
+    animation: fadeInUp 1s ease backwards;
+}
+
+.feature:nth-child(1) { animation-delay: 0.8s; }
+.feature:nth-child(2) { animation-delay: 1s; }
+.feature:nth-child(3) { animation-delay: 1.2s; }
+
+.feature-icon {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.feature-text {
+    font-size: 0.95em;
+    opacity: 0.9;
+}
+
+/* ==================== BOTONES ==================== */
+.btn-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeInUp 0.6s ease 0.6s backwards;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: white;
+    color: #667eea;
+    text-decoration: none;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.05em;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary {
+    background: white;
+    color: #667eea;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+    backdrop-filter: blur(10px);
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.btn-secondary:hover {
+    background: white;
+    color: #667eea;
+    border-color: white;
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* ==================== TARJETAS ==================== */
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    margin: 80px auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    position: relative;
+    animation: fadeInUp 0.6s ease;
+}
+
+.card h2 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1.8em;
+}
+
+.card-subtitle {
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 25px;
+}
+
+.card input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.card input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.card input::placeholder {
+    color: #999;
+}
+
+.card .btn {
+    width: 100%;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.card .btn:hover {
+    background: linear-gradient(135deg, #5568d3 0%, #63408a 100%);
+}
+
+.card-footer {
+    margin-top: 20px;
+    color: #666;
+    font-size: 0.95em;
+    text-align: center;
+}
+
+.card-footer a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.card-footer a:hover {
+    color: #764ba2;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 0.9em;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+.forgot-link {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.forgot-link:hover {
+    color: #764ba2;
+}
+
+/* ==================== TARJETA DE PERFIL (SWIPE) ==================== */
+.profile-card {
+    margin-top: 60px;
+    padding: 30px;
+    text-align: center;
+    animation: scaleIn 0.5s ease;
+}
+
+.profile-card h2 {
+    color: #333;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.profile-card p {
+    color: #666;
+    font-size: 1.1em;
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==================== ACCIONES (LIKE/NOPE) ==================== */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 40px;
+    z-index: 10;
+    position: relative;
+    animation: fadeInUp 0.6s ease 0.3s backwards;
+}
+
+.like,
+.nope {
+    width: 70px;
+    height: 70px;
+    font-size: 35px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.like {
+    color: #ff6b6b;
+}
+
+.nope {
+    color: #999;
+}
+
+.like:hover {
+    transform: scale(1.15);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+}
+
+.nope:hover {
+    transform: scale(1.15);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.like:active,
+.nope:active {
+    transform: scale(1.05);
+}
+
+/* ==================== CHAT ==================== */
+.chat-title {
+    text-align: center;
+    color: white;
+    padding: 25px;
+    font-size: 1.8em;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    position: relative;
+    animation: fadeInDown 0.6s ease;
+}
+
+.chat-box {
+    max-width: 700px;
+    width: 90%;
+    height: 500px;
+    margin: 0 auto 20px;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    position: relative;
+    animation: fadeInUp 0.6s ease 0.2s backwards;
+}
+
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.chat-box::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+.msg {
+    padding: 12px 18px;
+    margin: 10px 0;
+    border-radius: 18px;
+    max-width: 70%;
+    word-wrap: break-word;
+    animation: messageSlide 0.3s ease;
+    display: inline-block;
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.me {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    float: right;
+    clear: both;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+
+.other {
+    background: #f0f0f0;
+    color: #333;
+    float: left;
+    clear: both;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+}
+
+/* ==================== INPUT DE CHAT ==================== */
+.chat-input {
+    max-width: 700px;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    z-index: 10;
+    position: relative;
+    animation: fadeInUp 0.6s ease 0.4s backwards;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.chat-input input:focus {
+    outline: none;
+    box-shadow: 0 5px 30px rgba(102, 126, 234, 0.4);
+}
+
+.chat-input button {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.chat-input button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.chat-input button:active {
+    transform: translateY(0);
+}
+
+/* ==================== ANIMACIONES ==================== */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .center h1 {
+        font-size: 2.2em;
+    }
+
+    .container h1 {
+        font-size: 2.5em;
+    }
+
+    .subtitle {
+        font-size: 1.1em;
+    }
+
+    .features {
+        gap: 30px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+
+    .actions {
+        gap: 30px;
+    }
+
+    .like,
+    .nope {
+        width: 60px;
+        height: 60px;
+        font-size: 30px;
+    }
+
+    .chat-box {
+        height: 400px;
+    }
+
+    .chat-title {
+        font-size: 1.5em;
+    }
+
+    .navbar-menu {
+        gap: 10px;
+    }
+
+    .nav-link {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+
+    .home-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h1 {
+        font-size: 2em;
+    }
+
+    .page-title {
+        font-size: 2em;
+    }
+
+    .match-card {
+        flex-wrap: wrap;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    /* ==================== TARJETA DE PERFIL (SWIPE) - MODIFICACIÓN ==================== */
+    .profile-card {
+        /* Eliminamos el margin-top de 60px y el padding, ya que la imagen ocupará gran parte de la tarjeta */
+        margin-top: 20px;
+        padding: 0; /* Quitamos el padding global para que la imagen toque los bordes */
+        max-width: 400px;
+        width: 90%;
+        margin: 80px auto;
+        text-align: left; /* Cambiamos a left para la información */
+        overflow: hidden; /* Importante para que la imagen se mantenga dentro de los bordes redondeados */
+        /* Aseguramos que la animación scaleIn siga presente */
+        animation: scaleIn 0.5s ease;
+    }
+
+    /* Contenedor de la Imagen */
+    .profile-picture {
+        width: 100%;
+        height: 350px; /* Altura de la foto */
+        background: url('https://i.redd.it/jeuusd992wd41.jpg') center center no-repeat; /* URL de la imagen */
+        background-size: cover;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Contenedor de Información */
+    .profile-info {
+        padding: 25px 30px; /* Padding interno para la información de texto */
+    }
+
+    .profile-card h2 {
+        color: #333;
+        font-size: 2em;
+        margin-bottom: 5px; /* Reducimos el margen */
+        font-weight: 700;
+    }
+
+    .profile-card p {
+        color: #666;
+        font-size: 1em;
+        margin: 6px 0;
+        line-height: 1.5;
+        display: flex; /* Para alinear ícono y texto */
+        align-items: center;
+    }
+
+    .profile-card p i {
+        color: #764ba2; /* Color del ícono, basado en tu gradiente */
+        margin-right: 10px;
+        font-size: 1.1em;
+    }
+
+    .profile-card .bio {
+        margin-top: 15px;
+        font-size: 0.95em;
+        color: #444;
+    }
+
+    /* ==================== ACCIONES (LIKE/NOPE) - MODIFICACIÓN DE ÍCONOS ==================== */
+    .actions {
+        margin-top: 30px; /* Acercamos un poco los botones a la tarjeta */
+    }
+
+    /* Ajustamos los botones para usar los nuevos íconos de Font Awesome */
+    .like i, .nope i {
+        font-size: 1em; /* El ícono ya tiene el tamaño de su padre */
+    }
+
+    .nope {
+        /* Usamos un color secundario para el nope, menos llamativo */
+        color: #764ba2;
+    }
+
+    .like {
+        /* Mantenemos el color llamativo para el like */
+        color: #ff6b6b;
+    }
+
+    /* Modificamos el hover del like para el nuevo color */
+    .like:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(255, 107, 107, 0.5); /* Sombra más pronunciada y roja */
+    }
+
+    /* Modificamos el hover del nope para un toque más suave */
+    .nope:hover {
+        transform: scale(1.15);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4); /* Sombra basada en el color primario */
+    }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - InnerMacth</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-logo">
+                <span class="logo-icon">💜</span>
+                <span class="logo-text">InnerMacth</span>
+            </div>
+            
+            <nav class="navbar-menu">
+                <a href="#" class="nav-link active">🏠 Inicio</a>
+                <a href="profile.html" class="nav-link">👤 Mi Perfil</a>
+                <a href="#" class="nav-link">⚙️ Configuración</a>
+                <a href="index.html" class="nav-link">🚪 Salir</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="home-container">
+        <div class="welcome-section">
+            <h1>¡Hola! 👋</h1>
+            <p class="welcome-text">¿Qué quieres hacer hoy?</p>
+        </div>
+
+        <div class="home-grid">
+            <!-- Explorar Perfiles -->
+            <div class="home-card" onclick="location.href='swipe.html'">
+                <div class="card-icon">🔥</div>
+                <h3>Explorar</h3>
+                <p>Descubre nuevos estudiantes</p>
+                <div class="card-badge">3 nuevos</div>
+            </div>
+
+            <!-- Matches -->
+            <div class="home-card" onclick="location.href='matches.html'">
+                <div class="card-icon">💖</div>
+                <h3>Mis Matches</h3>
+                <p>Ve con quién has conectado</p>
+                <div class="card-badge">5 matches</div>
+            </div>
+
+            <!-- Mensajes -->
+            <div class="home-card" onclick="location.href='messages.html'">
+                <div class="card-icon">💬</div>
+                <h3>Mensajes</h3>
+                <p>Continúa tus conversaciones</p>
+                <div class="card-badge notification">2 nuevos</div>
+            </div>
+
+            <!-- Mi Perfil -->
+            <div class="home-card" onclick="location.href='profile.html'">
+                <div class="card-icon">✨</div>
+                <h3>Mi Perfil</h3>
+                <p>Edita tu información</p>
+            </div>
+        </div>
+
+        <!-- Sección de estadísticas -->
+        <div class="stats-section">
+            <h2>Tu actividad</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">127</div>
+                    <div class="stat-label">Perfiles vistos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Matches</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Me gusta dados</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
